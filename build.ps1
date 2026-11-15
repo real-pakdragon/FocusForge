@@ -5,6 +5,10 @@
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
+$version = (Select-String -Path installer.iss -Pattern '#define MyAppVersion "(.*)"').Matches[0].Groups[1].Value
+if (-not $version) { throw "Could not read MyAppVersion from installer.iss" }
+Write-Host "==> Version $version" -ForegroundColor Cyan
+
 Write-Host "==> Generating icon" -ForegroundColor Cyan
 python tools\make_icon.py
 
@@ -20,7 +24,7 @@ python -m PyInstaller `
     --windowed `
     --name FocusForge `
     --icon assets\icon.ico `
-    --add-data "assets\icon.ico;assets" `
+    --add-data "assets;assets" `
     --version-file assets\version_info.txt `
     src\app.py
 
@@ -36,9 +40,10 @@ if (Test-Path $iscc) {
     python tools\make_installer_art.py
     & $iscc installer.iss | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "Installer build failed." }
-    $setup = Get-ChildItem "release\FocusForge-Setup-*.exe" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-    $setupSize = [math]::Round($setup.Length / 1MB, 1)
-    Write-Host "==> Built release\$($setup.Name) ($setupSize MB)" -ForegroundColor Green
+    $setup = "release\FocusForge-Setup-$version.exe"
+    if (-not (Test-Path $setup)) { throw "Installer build did not produce $setup" }
+    $setupSize = [math]::Round((Get-Item $setup).Length / 1MB, 1)
+    Write-Host "==> Built $setup ($setupSize MB)" -ForegroundColor Green
 } else {
     Write-Host "==> Inno Setup not found, skipping installer" -ForegroundColor Yellow
     Write-Host "    winget install --id JRSoftware.InnoSetup --scope user" -ForegroundColor Yellow

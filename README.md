@@ -33,8 +33,8 @@
 | | |
 | :--- | :--- |
 | **Installer** &nbsp;·&nbsp; recommended | **Portable** |
-| [**`FocusForge-Setup-1.2.0.exe`**](https://github.com/real-pakdragon/FocusForge/releases/latest/download/FocusForge-Setup-1.2.0.exe) | [**`FocusForge.exe`**](https://github.com/real-pakdragon/FocusForge/releases/latest/download/FocusForge.exe) |
-| 32 MB — installs per-user, **no admin rights**, adds Desktop + Start Menu shortcuts and a real uninstaller. | 30 MB — a single self-contained file. Double-click and go, no installation. |
+| [**`FocusForge-Setup-1.3.0.exe`**](https://github.com/real-pakdragon/FocusForge/releases/latest/download/FocusForge-Setup-1.3.0.exe) | [**`FocusForge.exe`**](https://github.com/real-pakdragon/FocusForge/releases/latest/download/FocusForge.exe) |
+| 34 MB — installs per-user, **no admin rights**, adds Desktop + Start Menu shortcuts and a real uninstaller. | 33 MB — a single self-contained file. Double-click and go, no installation. |
 
 > **Windows SmartScreen:** the builds are not code-signed yet, so Windows may show
 > *"Windows protected your PC"* on first run. Click **More info → Run anyway**.
@@ -50,12 +50,12 @@
 | ➕ **+5 minute top-up** — extend a running challenge without losing progress. | 🎯 **Session goal** — type what you're working on and it is shown inside the ring. |
 | 🌀 **Animated progress ring** — anti-aliased gradient ring with a soft glow and rounded end caps. | 📊 **Live stats** — today's focus time, day streak and completed sessions, saved between launches. |
 | 💡 **Keep awake** — stops Windows from sleeping or blanking the screen while the timer runs. | 📌 **Always on top** — keeps the timer above your notes and textbooks. |
-| 🖥️ **Focus mode** — `F11` turns the app into a fullscreen clock with everything else hidden. | 🎆 **Firework finish** — a synthesised launch whistle, boom and crackle plus confetti and a taskbar flash. |
-| ☕ **Take a break anytime** — the **REST** button (or `B`) offers 5, 10 or 15 minutes. Your session clock pauses and picks up exactly where it stopped. | ⏳ **Automatic rest** — when a challenge completes, the full firework and confetti play first, then a mint 5 minute rest ring takes over. |
+| 🖥️ **Focus mode** — `F11` turns the app into a fullscreen clock with everything else hidden. | 🎆 **Finish cue** — confetti, a taskbar flash and your end-of-timer track plays when a timer ends. |
+| ☕ **Take a break anytime** — the **REST** button (or `B`) offers 5, 10 or 15 minutes. Your session clock pauses and picks up exactly where it stopped. | 🔕 **Stop alarm** — press `M` or click **STOP ALARM** to silence the end-of-timer music at any time. |
 | 🪟 **Mini widget** — `F10` shrinks the timer to a small, always-on-top clock you can drag into a corner. | 🖱️ **Stays out of the way** — drag to move it, single-click to pause, double-click for the full window. |
 
-**Milestone nudges** at 25%, 50%, 75% and 90% give you a quiet chime and a status line —
-enough to notice, not enough to break concentration. During a break press `Space` (or
+**Milestone nudges** at 25%, 50%, 75% and 90% show a status line only — no beep or chime.
+During a break press `Space` (or
 the mint **BACK TO WORK** button) to end it early; the session resumes automatically.
 
 ## Screenshots
@@ -71,9 +71,9 @@ the mint **BACK TO WORK** button) to end it early; the session resumes automatic
 <p align="center">
   <img src="docs/screenshot-rest.png" width="268" alt="Manual 10 minute rest taken in the middle of a session">
   &nbsp;
-  <img src="docs/screenshot-break.png" width="268" alt="Automatic five minute rest after a challenge">
+  <img src="docs/screenshot-break.png" width="268" alt="Five minute rest break after a challenge">
   <br>
-  <em>REST button — 5 / 10 / 15 min, clock paused &nbsp;·&nbsp; Automatic rest after a challenge</em>
+  <em>REST button — 5 / 10 / 15 min, clock paused &nbsp;·&nbsp; Rest break countdown</em>
 </p>
 
 <p align="center">
@@ -96,6 +96,7 @@ the mint **BACK TO WORK** button) to end it early; the session resumes automatic
 | `R` | Reset the timer |
 | `B` | Take a 5 minute break (session pauses) |
 | `Shift` + `B` | Take a 10 minute break |
+| `M` | Stop / silence the alarm sound |
 | `F10` or `W` | Toggle the mini widget |
 | `F11` | Toggle fullscreen focus mode |
 | `Esc` | Leave focus mode or the mini widget |
@@ -104,7 +105,7 @@ the mint **BACK TO WORK** button) to end it early; the session resumes automatic
 
 ### Installer (recommended)
 
-1. Download [`FocusForge-Setup-1.2.0.exe`](https://github.com/real-pakdragon/FocusForge/releases/latest).
+1. Download [`FocusForge-Setup-1.3.0.exe`](https://github.com/real-pakdragon/FocusForge/releases/latest).
 2. Double-click it and follow the wizard — it needs **no administrator rights**.
 
 It installs to `%LOCALAPPDATA%\Programs\FocusForge`, creates Desktop and Start Menu
@@ -114,7 +115,7 @@ A running copy is closed automatically before files are replaced, so upgrades ar
 Unattended install:
 
 ```powershell
-.\FocusForge-Setup-1.2.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+.\FocusForge-Setup-1.3.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
 ### Portable
@@ -135,7 +136,7 @@ cd FocusForge
 python -m pip install pillow pyinstaller
 winget install --id JRSoftware.InnoSetup --scope user
 
-# runs the smoke test, builds dist\FocusForge.exe and release\FocusForge-Setup-1.2.0.exe
+# runs the smoke test, builds dist\FocusForge.exe and release\FocusForge-Setup-1.3.0.exe
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
@@ -193,18 +194,21 @@ No. Both the installer and the app run entirely in your user profile.
 **Will Windows go to sleep during a 24 hour challenge?**
 Not while the timer is running and *AWAKE* is on — the app holds
 `SetThreadExecutionState` to keep the system and display awake, and releases it on
-pause or exit. The same applies during the automatic rest timer.
+pause or exit. The same applies during a manual rest break.
 
 **Does the timer keep counting if the PC sleeps anyway?**
 Elapsed time is computed from a monotonic clock, not by counting ticks, so a pause,
 a hitch or a slow frame never makes the timer drift.
 
 **What is the rest timer?**
-There are two ways to rest. Press **REST** (or `B` for 5 minutes, `Shift` + `B` for 10)
-at any time: your session clock pauses, a mint ring counts the break down, and when it
-ends the session resumes by itself exactly where it stopped. When a challenge
-completes, the firework and confetti always play in full first, then a 5 minute rest
-starts on its own. Press `Space` or **BACK TO WORK** to end any break early.
+Press **REST** (or `B` for 5 minutes, `Shift` + `B` for 10) whenever you want a break:
+your session clock pauses, a mint ring counts the break down, and when it ends the
+session resumes by itself exactly where it stopped. A finished challenge stays on the
+completion screen (it does not start a rest automatically) — use **REST** if you want
+one. Press `Space` or **BACK TO WORK** to end any break early.
+
+**How do I stop the alarm sound?**
+Click the **STOP ALARM** button (bottom right) or press `M` to silence the end-of-timer music.
 
 **Can I keep the timer small while I study?**
 Yes — press `F10` (or click **MINI**) to turn the whole app into a 196×66 widget that
@@ -241,8 +245,8 @@ FocusForge/
 Build outputs:
 
 ```text
-dist\FocusForge.exe                 portable single file   (~30 MB)
-release\FocusForge-Setup-1.2.0.exe  installer for any PC   (~32 MB)
+dist\FocusForge.exe                 portable single file   (~33 MB)
+release\FocusForge-Setup-1.3.0.exe  installer for any PC   (~35 MB)
 ```
 
 ## Tech notes
@@ -253,11 +257,10 @@ third-party UI frameworks and the executable stays small. Bitmaps and gradients 
 cached per size, which keeps the once-a-second ring refresh in the low tens of
 milliseconds even at fullscreen sizes.
 
-The finish sound is not a bundled audio file: `build_firework_wav()` synthesises a
-rising launch whistle, a low boom, crackling sparks and a sparkle tail into an
-in-memory PCM buffer, then plays it through `winsound` with `SND_MEMORY`. The rest
-timer uses the same technique for its closing chime, and both buffers are rendered
-once in a background thread so the first completion never stutters.
+At the end of a session and at the end of a rest, FocusForge plays the bundled
+`assets/end_theme.mp3` track via Windows MCI (`winmm`), so
+it works without extra dependencies. The previous end sound is stopped when you
+start, reset, skip or press STOP ALARM, and the timer stays muted in demo/test runs.
 
 ## License
 

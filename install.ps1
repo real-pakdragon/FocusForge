@@ -8,6 +8,8 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$version = (Select-String -Path (Join-Path $PSScriptRoot "installer.iss") -Pattern '#define MyAppVersion "(.*)"').Matches[0].Groups[1].Value
+if (-not $version) { throw "Could not read MyAppVersion from installer.iss" }
 
 if (-not (Test-Path $Source)) {
     throw "Executable not found at $Source. Run .\build.ps1 first."
@@ -57,7 +59,7 @@ Start-Process cmd -ArgumentList "/c timeout /t 1 >nul & rmdir /s /q `"$dir`"" -W
 $regPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\FocusForge"
 New-Item -Path $regPath -Force | Out-Null
 Set-ItemProperty $regPath -Name "DisplayName" -Value "FocusForge"
-Set-ItemProperty $regPath -Name "DisplayVersion" -Value "1.0.0"
+Set-ItemProperty $regPath -Name "DisplayVersion" -Value $version
 Set-ItemProperty $regPath -Name "Publisher" -Value "FocusForge"
 Set-ItemProperty $regPath -Name "DisplayIcon" -Value "$exe,0"
 Set-ItemProperty $regPath -Name "InstallLocation" -Value $installDir

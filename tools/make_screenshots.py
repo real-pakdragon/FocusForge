@@ -188,7 +188,6 @@ def trim_square(img: Image.Image, out_size: int = 900) -> Image.Image:
 ff._enable_dpi_awareness()
 root = ff.tk.Tk()
 app = ff.FocusForge(root, demo=True)
-app._beep = lambda notes: None  # keep the docs run quiet
 pump(root, 1.4)
 
 # 1) main window, mid challenge ------------------------------------------------
@@ -216,8 +215,8 @@ clean_edges(capture(window_handle(root))).save(
     os.path.join(DOCS, "screenshot-complete.png"), optimize=True)
 print("saved screenshot-complete.png")
 
-# 4) automatic five minute rest timer -------------------------------------------
-app.start_break()
+# 4) five minute rest after a completed challenge -------------------------------
+app.start_rest(5)
 app.break_elapsed = 2 * 60          # pose it mid-break for the docs image
 app.break_started_at = time.monotonic() - app.break_elapsed
 app._last_render_key = None
